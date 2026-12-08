@@ -1,0 +1,3262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unified Land Governance System</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fa;
+    color: #17324a;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 245px;
+    background: #073b5c;
+    color: white;
+    padding: 20px 12px;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    padding: 10px 12px 25px;
+}
+
+.logo small {
+    display: block;
+    font-size: 11px;
+    font-weight: normal;
+    opacity: 0.75;
+    margin-top: 6px;
+}
+
+.nav-btn {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #eef8fc;
+    text-align: left;
+    padding: 13px 14px;
+    margin: 3px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: rgba(255,255,255,0.15);
+}
+
+/* ================= MAIN ================= */
+
+main {
+    margin-left: 245px;
+    padding: 28px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+.demo {
+    font-size: 12px;
+    color: #71808a;
+}
+
+/* ================= PAGES ================= */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* ================= CARDS ================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.card,
+.panel {
+    background: white;
+    border-radius: 13px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.metric {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.good {
+    color: #16743b;
+}
+
+.warn {
+    color: #9a5a00;
+}
+
+.bad {
+    color: #b42318;
+}
+
+/* ================= GRID ================= */
+
+.grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+/* ================= BARS ================= */
+
+.bar {
+    height: 10px;
+    background: #e5edf1;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 8px 0 15px;
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    background: #0b789c;
+}
+
+/* ================= TABLE ================= */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 13px;
+}
+
+th,
+td {
+    padding: 10px;
+    border-bottom: 1px solid #e1e7eb;
+    text-align: left;
+    white-space: nowrap;
+}
+
+th {
+    background: #edf4f7;
+}
+
+/* ================= BADGES ================= */
+
+.badge {
+    padding: 5px 9px;
+    border-radius: 14px;
+    font-size: 11px;
+    display: inline-block;
+}
+
+.badge-green {
+    background: #e5f5ea;
+    color: #16743b;
+}
+
+.badge-orange {
+    background: #fff0d5;
+    color: #995a00;
+}
+
+.badge-red {
+    background: #fde8e7;
+    color: #aa241b;
+}
+
+/* ================= SEARCH ================= */
+
+.search-box {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 9px;
+}
+
+input,
+select {
+    padding: 11px;
+    border: 1px solid #cbd7df;
+    border-radius: 7px;
+    background: white;
+}
+
+button.primary {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 7px;
+    background: #0b789c;
+    color: white;
+    cursor: pointer;
+}
+
+button.primary:hover {
+    background: #075d79;
+}
+
+/* =====================================================
+   GIS MAP
+   ===================================================== */
+
+.map {
+    height: 520px;
+    border-radius: 14px;
+    margin-top: 18px;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            25deg,
+            rgba(255,255,255,0.15) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            115deg,
+            rgba(255,255,255,0.12) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            135deg,
+            #789b68,
+            #a6b878 35%,
+            #718e5f 60%,
+            #a0ad72
+        );
+
+    background-size: 32px 32px, 42px 42px, auto;
+}
+
+.map::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        repeating-linear-gradient(
+            8deg,
+            transparent 0px,
+            transparent 42px,
+            rgba(255,255,255,0.13) 43px,
+            transparent 45px
+        );
+
+    pointer-events: none;
+}
+
+/* ROADS */
+
+.road {
+    position: absolute;
+    background: #d7d0b8;
+    border: 2px solid rgba(100,90,70,0.25);
+    z-index: 2;
+}
+
+.road1 {
+    width: 110%;
+    height: 25px;
+    left: -5%;
+    top: 43%;
+    transform: rotate(-7deg);
+}
+
+.road2 {
+    width: 25px;
+    height: 110%;
+    left: 58%;
+    top: -5%;
+    transform: rotate(8deg);
+}
+
+.road3 {
+    width: 80%;
+    height: 18px;
+    left: 12%;
+    top: 76%;
+    transform: rotate(14deg);
+}
+
+/* WATER */
+
+.water {
+    position: absolute;
+    right: -5%;
+    top: -10%;
+    width: 24%;
+    height: 65%;
+
+    background:
+        repeating-linear-gradient(
+            8deg,
+            rgba(255,255,255,0.2),
+            rgba(255,255,255,0.2) 2px,
+            transparent 3px,
+            transparent 9px
+        ),
+        #6d9eae;
+
+    border-radius: 50%;
+    transform: rotate(12deg);
+    opacity: 0.85;
+}
+
+/* LAND PARCELS */
+
+.plot {
+    position: absolute;
+
+    border: 2px solid rgba(30,65,35,0.9);
+
+    background:
+        repeating-linear-gradient(
+            45deg,
+            rgba(255,255,255,0.08),
+            rgba(255,255,255,0.08) 3px,
+            transparent 3px,
+            transparent 9px
+        ),
+        rgba(146,177,103,0.72);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    color: #18391e;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    z-index: 3;
+}
+
+.plot:hover {
+    transform: scale(1.04);
+    background: rgba(205,225,140,0.9);
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.65);
+    z-index: 10;
+}
+
+/* DISPUTED PARCELS */
+
+.plot3,
+.plot5,
+.plot8,
+.plot10 {
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(190,50,40,0.25),
+            rgba(190,50,40,0.25) 5px,
+            transparent 5px,
+            transparent 10px
+        ),
+        rgba(210,150,80,0.7);
+
+    border-color: #9c3028;
+}
+
+/* PARCEL POSITIONS */
+
+.plot1 {
+    left: 7%;
+    top: 12%;
+    width: 18%;
+    height: 22%;
+}
+
+.plot2 {
+    left: 27%;
+    top: 9%;
+    width: 19%;
+    height: 25%;
+}
+
+.plot3 {
+    left: 48%;
+    top: 11%;
+    width: 18%;
+    height: 25%;
+}
+
+.plot4 {
+    left: 10%;
+    top: 38%;
+    width: 20%;
+    height: 20%;
+}
+
+.plot5 {
+    left: 32%;
+    top: 39%;
+    width: 20%;
+    height: 23%;
+}
+
+.plot6 {
+    left: 55%;
+    top: 39%;
+    width: 18%;
+    height: 20%;
+}
+
+.plot7 {
+    left: 5%;
+    top: 65%;
+    width: 22%;
+    height: 22%;
+}
+
+.plot8 {
+    left: 30%;
+    top: 67%;
+    width: 19%;
+    height: 21%;
+}
+
+.plot9 {
+    left: 52%;
+    top: 65%;
+    width: 20%;
+    height: 22%;
+}
+
+.plot10 {
+    left: 75%;
+    top: 55%;
+    width: 18%;
+    height: 28%;
+}
+
+/* MAP INFORMATION */
+
+.map-info {
+    position: absolute;
+
+    left: 15px;
+    top: 15px;
+
+    background: rgba(255,255,255,0.94);
+
+    padding: 12px 15px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+
+    box-shadow:
+        0 2px 10px rgba(0,0,0,0.15);
+
+    z-index: 20;
+}
+
+.map-info small {
+    color: #66747d;
+}
+
+/* MAP LEGEND */
+
+.map-legend {
+    position: absolute;
+
+    right: 15px;
+    bottom: 15px;
+
+    background: rgba(255,255,255,0.94);
+
+    padding: 12px;
+
+    border-radius: 9px;
+
+    font-size: 11px;
+
+    box-shadow:
+        0 2px 10px rgba(0,0,0,0.15);
+
+    z-index: 20;
+}
+
+.map-legend div {
+    margin: 6px 0;
+}
+
+.legend-box {
+    display: inline-block;
+
+    width: 13px;
+    height: 13px;
+
+    margin-right: 6px;
+
+    vertical-align: middle;
+
+    border: 1px solid #555;
+}
+
+.legend-box.verified {
+    background: #92b167;
+}
+
+.legend-box.disputed {
+    background: #d29b68;
+}
+
+.legend-box.roadLegend {
+    background: #d7d0b8;
+}
+
+/* ================= SETTINGS ================= */
+
+.setting {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    border: 1px solid #e0e7eb;
+    border-radius: 9px;
+    margin: 9px 0;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width: 950px) {
+
+    .sidebar {
+        width: 200px;
+    }
+
+    main {
+        margin-left: 200px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .search-box {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* ===== NEW PROTOTYPE FEATURES ===== */
+.metric-sub{font-size:12px;color:#71808a;margin-top:5px}
+.stat-note{font-size:12px;color:#71808a;margin-top:4px}
+.kpi-accent{border-top:4px solid #0b789c}
+.workflow{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.workflow-step{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;padding:14px;border:1px solid #dce6eb;border-radius:10px;background:#fbfdfe}
+.step-no{width:36px;height:36px;border-radius:50%;background:#0b789c;color:white;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.step-arrow{color:#0b789c;font-size:20px}
+.route{position:relative;padding-left:25px}
+.route:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:#b9d5df}
+.detail-btn{padding:7px 10px;border:1px solid #0b789c;border-radius:7px;background:white;color:#075d79;cursor:pointer}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(8,35,48,.55);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.modal{background:white;width:min(760px,96vw);max-height:90vh;overflow:auto;border-radius:14px;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.close-btn{border:0;background:#edf4f7;border-radius:7px;padding:7px 11px;cursor:pointer}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.form-grid label{font-size:13px;font-weight:bold}
+.form-grid input,.form-grid select,.form-grid textarea{width:100%;margin-top:6px}
+.form-grid textarea{min-height:90px;resize:vertical}
+.full{grid-column:1/-1}
+.report-preview{margin-top:18px;padding:16px;background:#f4f8fa;border-radius:10px;border-left:4px solid #0b789c}
+.timeline-badge{font-size:12px;padding:5px 8px;border-radius:12px;background:#e5f5ea;color:#16743b}
+.dispute-row{cursor:pointer}
+.dispute-row:hover{background:#f7fbfc}
+.dispute-detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:15px}
+.dispute-detail-card{background:#f7fafc;border:1px solid #dce6eb;border-radius:10px;padding:14px}
+.dispute-detail-card b{display:block;color:#5c6d78;font-size:12px;margin-bottom:5px}
+.dispute-detail-card span{font-size:14px;font-weight:600;color:#17324a}
+@media(max-width:950px){.dispute-detail-grid{grid-template-columns:1fr}}
+@media(max-width:950px){.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.workflow-step{grid-template-columns:42px 1fr}.step-arrow{display:none}}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     SIDEBAR
+     ===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        🌐 Land Governance
+        <small>Andhra Pradesh • Prototype</small>
+    </div>
+
+    <button class="nav-btn active"
+            onclick="showPage('dashboard', this)">
+        🏠 Dashboard
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('farmers', this)">
+        👨‍🌾 Farmers
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('records', this)">
+        📜 Land Records
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('gis', this)">
+        🗺️ GIS Maps
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('disputes', this)">
+        ⚠️ Land Disputes
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('analysis', this)">
+        📊 Analysis
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('reports', this)">
+        📑 Reports
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('search', this)">
+        🔍 Land Search
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('workflow', this)">
+        🔄 Workflow
+    </button>
+
+    <button class="nav-btn"
+            onclick="showPage('settings', this)">
+        ⚙️ Settings
+    </button>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+     ===================================================== -->
+
+<main>
+
+<header>
+
+    <h1 id="pageTitle">
+        Government Dashboard
+    </h1>
+
+    <span class="demo">
+        DEMO • Simulated Data
+    </span>
+
+</header>
+
+
+<!-- =====================================================
+     DASHBOARD
+     ===================================================== -->
+
+<section id="dashboard" class="page active">
+
+    <div class="cards">
+
+        <div class="card">
+            Total Land Parcels
+            <div class="metric">12,480</div>
+            <div class="stat-note">Statewide prototype coverage</div>
+        </div>
+
+        <div class="card kpi-accent">
+            Average Document Resolution
+            <div class="metric">30 days</div>
+            <div class="metric-sub">Illustrative prototype average</div>
+        </div>
+
+        <div class="card kpi-accent">
+            Licensed Surveyors
+            <div class="metric">1,286</div>
+            <div class="metric-sub">Across Andhra Pradesh</div>
+        </div>
+
+        <div class="card">
+            Surveyors On Duty
+            <div class="metric good">1,104</div>
+            <div class="metric-sub">On leave: 182</div>
+        </div>
+
+        <div class="card">
+            Lands in Dispute
+            <div class="metric bad">312</div>
+            <div class="metric-sub">Active dispute cases</div>
+        </div>
+
+        <div class="card">
+            Documents Stopped
+            <div class="metric warn">487</div>
+            <div class="metric-sub">Due to land disputes</div>
+        </div>
+
+        <div class="card">
+            Verified Records
+            <div class="metric good">9,842</div>
+        </div>
+
+        <div class="card">
+            Pending Records
+            <div class="metric warn">126</div>
+        </div>
+
+        <div class="card">
+            Resolved Disputes
+            <div class="metric good">37</div>
+        </div>
+
+    </div>
+
+
+    <div class="grid2">
+
+        <div class="panel">
+
+            <h2>Land Use Distribution</h2>
+
+            <p>Agricultural — 58%</p>
+
+            <div class="bar">
+                <i style="width:58%"></i>
+            </div>
+
+            <p>Residential — 24%</p>
+
+            <div class="bar">
+                <i style="width:24%"></i>
+            </div>
+
+            <p>Commercial — 10%</p>
+
+            <div class="bar">
+                <i style="width:10%"></i>
+            </div>
+
+            <p>Other — 8%</p>
+
+            <div class="bar">
+                <i style="width:8%"></i>
+            </div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <h2>Recent Alerts</h2>
+
+            <p class="bad">
+                🔴 Survey 104/1 — Area mismatch
+            </p>
+
+            <p class="warn">
+                🟠 Survey 108/3 — Property tax pending
+            </p>
+
+            <p class="bad">
+                🔴 Survey 111/2 — Ownership mismatch
+            </p>
+
+            <p class="good">
+                🟢 Survey 102/1 — Record verified
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FARMERS
+     ===================================================== -->
+
+<section id="farmers" class="page">
+
+<div class="panel">
+
+<h2>👨‍🌾 Farmers</h2>
+
+<p>
+Registered landholders in the prototype database. <b>250 total sample farmers</b> are available for this prototype. <b>225 unique sample farmer records</b> are loaded for demonstration.
+</p>
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Farmer</th>
+<th>Relation</th>
+<th>District</th>
+<th>Mandal</th>
+<th>Village</th>
+<th>Acres</th>
+</tr>
+
+</thead>
+
+<tbody id="farmersTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     LAND RECORDS
+     ===================================================== -->
+
+<section id="records" class="page">
+
+<div class="panel">
+
+<h2>📜 Land Records</h2>
+<p class="stat-note">Detailed ownership, land-use, tax, verification and dispute-related information for the expanded farmer dataset.</p>
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Survey No.</th><th>Document Type</th>
+<th>Owner</th>
+<th>S/o/D/o/W/o</th>
+<th>Parent</th>
+<th>Spouse</th>
+<th>District</th>
+<th>Mandal</th>
+<th>Village</th>
+<th>Acres</th>
+<th>Land Use</th>
+<th>Status</th>
+<th>Market Value</th>
+<th>Tax</th>
+<th>Details</th>
+</tr>
+
+</thead>
+
+<tbody id="recordsTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     GIS MAPS
+     ===================================================== -->
+
+<section id="gis" class="page">
+
+<div class="panel">
+
+<h2>🗺️ GIS Maps</h2>
+
+<p>
+Select a location to highlight the corresponding
+farmer land parcels.
+</p>
+
+<div class="search-box">
+
+<select id="gisDistrict">
+
+<option value="">
+District: All
+</option>
+
+</select>
+
+
+<select id="gisMandal">
+
+<option value="">
+Mandal: All
+</option>
+
+</select>
+
+
+<select id="gisVillage">
+
+<option value="">
+Village: All
+</option>
+
+</select>
+
+
+<button class="primary"
+        onclick="updateMap()">
+
+Show Map
+
+</button>
+
+</div>
+
+
+<!-- MAP -->
+
+<div class="map" id="gisMap">
+
+    <!-- ROADS -->
+
+    <div class="road road1"></div>
+    <div class="road road2"></div>
+    <div class="road road3"></div>
+
+    <!-- WATER -->
+
+    <div class="water"></div>
+
+
+    <!-- FARMER LAND PARCELS -->
+
+    <div class="plot plot1"
+         data-survey="102/1"
+         title="Ravi Kumar • Survey 102/1">
+        <span>102/1</span>
+    </div>
+
+
+    <div class="plot plot2"
+         data-survey="103/2"
+         title="Priya Sharma • Survey 103/2">
+        <span>103/2</span>
+    </div>
+
+
+    <div class="plot plot3"
+         data-survey="104/1"
+         title="Suresh Rao • Survey 104/1 • Mismatch">
+        <span>104/1 ⚠</span>
+    </div>
+
+
+    <div class="plot plot4"
+         data-survey="108/3"
+         title="Mohan Reddy • Survey 108/3">
+        <span>108/3</span>
+    </div>
+
+
+    <div class="plot plot5"
+         data-survey="111/2"
+         title="Lakshmi Devi • Survey 111/2 • Mismatch">
+        <span>111/2 ⚠</span>
+    </div>
+
+
+    <div class="plot plot6"
+         data-survey="116/4"
+         title="Kavya Reddy • Survey 116/4">
+        <span>116/4</span>
+    </div>
+
+
+    <div class="plot plot7"
+         data-survey="120/1"
+         title="Meena Kumari • Survey 120/1">
+        <span>120/1</span>
+    </div>
+
+
+    <div class="plot plot8"
+         data-survey="126/5"
+         title="Harish Kumar • Survey 126/5 • Mismatch">
+        <span>126/5 ⚠</span>
+    </div>
+
+
+    <div class="plot plot9"
+         data-survey="135/4"
+         title="Kiran Teja • Survey 135/4">
+        <span>135/4</span>
+    </div>
+
+
+    <div class="plot plot10"
+         data-survey="147/2"
+         title="Sai Charan • Survey 147/2 • Mismatch">
+        <span>147/2 ⚠</span>
+    </div>
+
+
+    <!-- MAP INFO -->
+
+    <div class="map-info"
+         id="mapLabel">
+
+        🛰 <b>GIS Parcel View</b>
+
+        <br>
+
+        <small>
+            Select District → Mandal → Village
+        </small>
+
+    </div>
+
+
+    <!-- LEGEND -->
+
+    <div class="map-legend">
+
+        <div>
+            <span class="legend-box verified"></span>
+            Verified Land
+        </div>
+
+        <div>
+            <span class="legend-box disputed"></span>
+            Disputed / Mismatch
+        </div>
+
+        <div>
+            <span class="legend-box roadLegend"></span>
+            Road
+        </div>
+
+    </div>
+
+</div>
+
+<p style="font-size:12px;color:#71808a;margin-top:10px;">
+    Prototype GIS visualization using simulated farmer land parcels.
+    Parcel positions are illustrative and are not official cadastral coordinates.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     LAND DISPUTES
+     ===================================================== -->
+
+<section id="disputes" class="page">
+
+<div class="cards">
+
+<div class="card">
+Open Disputes
+<div class="metric bad">24</div>
+</div>
+
+<div class="card">
+Area Mismatch
+<div class="metric">8</div>
+</div>
+
+<div class="card">
+Ownership Review
+<div class="metric">11</div>
+</div>
+
+<div class="card">
+Resolved
+<div class="metric good">37</div>
+</div>
+
+</div>
+
+
+<div class="panel" style="margin-top:18px">
+
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<h2 style="margin-bottom:0">⚠️ Land Disputes — Full Farmer Details</h2>
+<button class="primary" onclick="openNewDispute()">+ Add Dispute Case</button>
+</div>
+<p class="stat-note">Select any case to view the farmer, ownership, parcel, dispute reason, evidence, assigned surveyor and estimated resolution time.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+  <button class="detail-btn" onclick="filterDisputes('All')">All Cases</button>
+  <button class="detail-btn" onclick="filterDisputes('High')">High Priority</button>
+  <button class="detail-btn" onclick="filterDisputes('Open')">Open</button>
+  <button class="detail-btn" onclick="filterDisputes('Resolved')">Resolved</button>
+</div>
+
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Survey</th>
+<th>Farmer</th>
+<th>S/o/D/o/W/o</th>
+<th>District</th>
+<th>Mandal</th>
+<th>Village</th>
+<th>Issue</th>
+<th>Priority</th>
+<th>Status</th>
+<th>Estimated Resolution</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody id="disputesTable"></tbody>
+</table>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     ANALYSIS
+     ===================================================== -->
+
+<section id="analysis" class="page">
+
+<div class="grid2">
+
+<div class="panel">
+
+<h2>📊 Land Use Analysis</h2>
+
+<p>
+Agricultural <b>58%</b>
+</p>
+
+<div class="bar">
+<i style="width:58%"></i>
+</div>
+
+<p>
+Residential <b>24%</b>
+</p>
+
+<div class="bar">
+<i style="width:24%"></i>
+</div>
+
+<p>
+Commercial <b>10%</b>
+</p>
+
+<div class="bar">
+<i style="width:10%"></i>
+</div>
+
+<p>
+Other <b>8%</b>
+</p>
+
+<div class="bar">
+<i style="width:8%"></i>
+</div>
+
+</div>
+
+
+<div class="panel">
+
+<h2>Record Health</h2>
+
+<p class="good">
+✓ Verified — 79%
+</p>
+
+<p class="warn">
+● Pending — 12%
+</p>
+
+<p class="bad">
+● Mismatch — 9%
+</p>
+
+<div class="bar">
+<i style="width:79%"></i>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     REPORTS
+     ===================================================== -->
+
+<section id="reports" class="page">
+
+<div class="panel">
+
+<h2>📑 Reports</h2>
+
+<div class="grid2"
+     style="margin-top:0">
+
+<div class="card">
+
+<h3>Ownership Report</h3>
+
+<p>
+25 landholder records available.
+</p>
+
+<button class="primary"
+        onclick="generateReport('Ownership')">
+
+Generate Report
+
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h3>Tax Report</h3>
+
+<p>
+Paid and pending property tax summary.
+</p>
+
+<button class="primary"
+        onclick="generateReport('Tax')">
+
+Generate Report
+
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h3>Dispute Report</h3>
+
+<p>
+Current land mismatch and dispute cases.
+</p>
+
+<button class="primary"
+        onclick="generateReport('Dispute')">
+
+Generate Report
+
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h3>Land-use Report</h3>
+
+<p>
+Agricultural, residential and commercial statistics.
+</p>
+
+<button class="primary"
+        onclick="generateReport('Land-use')">
+
+Generate Report
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="panel" style="margin-top:18px">
+<h2>🧩 Custom Report Builder</h2>
+<p>Create a report using your own choices, observations and additional instructions. Clicking <b>Generate Report</b> opens the form first.</p>
+<button class="primary" onclick="openReportForm('Custom')">Generate Custom Report</button>
+<div id="customReportPreview"></div>
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     LAND SEARCH
+     ===================================================== -->
+
+<section id="search" class="page">
+
+<div class="panel">
+
+<h2>🔍 Land Search</h2>
+
+<p>
+Search using survey number, owner, parent,
+district, mandal or village.
+</p>
+
+
+<div class="search-box">
+
+<input
+    id="searchText"
+    placeholder="Survey / Owner / Parent"
+/>
+
+
+<select id="searchDistrict">
+
+<option value="">
+District: All
+</option>
+
+</select>
+
+
+<select id="searchMandal">
+
+<option value="">
+Mandal: All
+</option>
+
+</select>
+
+
+<select id="searchVillage">
+
+<option value="">
+Village: All
+</option>
+
+</select>
+
+
+<button class="primary"
+        onclick="searchLand()">
+
+Search
+
+</button>
+
+</div>
+
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Survey</th>
+<th>Owner</th>
+<th>Relation</th>
+<th>District</th>
+<th>Mandal</th>
+<th>Village</th>
+<th>Acres</th>
+<th>Market Value</th>
+<th>Tax</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody id="searchTable"></tbody>
+
+</table>
+
+</div>
+
+
+<p style="font-size:12px;color:#71808a;">
+
+Market values and taxes shown here are estimated
+demo values and are not official government figures.
+
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     WORKFLOW DASHBOARD
+     ===================================================== -->
+<section id="workflow" class="page">
+<div class="panel">
+<h2>🔄 Land Dispute Resolution Workflow</h2>
+<p>Step-by-step route map showing how a farmer's land issue moves through the system.</p>
+
+<div class="workflow route">
+<div class="workflow-step">
+  <div class="step-no">1</div>
+  <div><b>Farmer / Land Record Intake</b><br><span class="stat-note">Register complaint, survey number and supporting documents.</span></div>
+  <span class="timeline-badge">Day 1</span>
+</div>
+<div class="workflow-step">
+  <div class="step-no">2</div>
+  <div><b>Document & Record Verification</b><br><span class="stat-note">Compare ownership, area, tax and existing land records.</span></div>
+  <span class="timeline-badge">Days 2–4</span>
+</div>
+<div class="workflow-step">
+  <div class="step-no">3</div>
+  <div><b>Licensed Surveyor Assignment</b><br><span class="stat-note">Assign an available surveyor based on location and workload.</span></div>
+  <span class="timeline-badge">Day 5</span>
+</div>
+<div class="workflow-step">
+  <div class="step-no">4</div>
+  <div><b>GIS / Field Survey & Evidence Collection</b><br><span class="stat-note">Validate boundaries and parcel details against available evidence.</span></div>
+  <span class="timeline-badge">Days 6–12</span>
+</div>
+<div class="workflow-step">
+  <div class="step-no">5</div>
+  <div><b>Dispute Review</b><br><span class="stat-note">Review findings, ownership claims and submitted documents.</span></div>
+  <span class="timeline-badge">Days 13–18</span>
+</div>
+<div class="workflow-step">
+  <div class="step-no">6</div>
+  <div><b>Decision / Correction</b><br><span class="stat-note">Approve correction, request additional evidence, or continue review.</span></div>
+  <span class="timeline-badge">Days 19–25</span>
+</div>
+<div class="workflow-step">
+  <div class="step-no">7</div>
+  <div><b>Record Update & Closure</b><br><span class="stat-note">Update the digital record and notify the farmer.</span></div>
+  <span class="timeline-badge">Days 26–30</span>
+</div>
+</div>
+
+<div class="grid2">
+<div class="card"><b>Typical prototype estimate</b><div class="metric">~30 days</div><div class="stat-note">Simple-to-moderate cases; actual time varies by case.</div></div>
+<div class="card"><b>Escalation</b><div class="metric warn">+15–60 days</div><div class="stat-note">Illustrative extension when additional evidence or higher-level review is needed.</div></div>
+</div>
+</div>
+</section>
+
+<!-- =====================================================
+     SETTINGS
+     ===================================================== -->
+
+<section id="settings" class="page">
+
+<div class="panel">
+
+<h2>⚙️ Settings</h2>
+
+<div class="setting">
+
+<span>
+Notifications
+</span>
+
+<b class="good">
+ON
+</b>
+
+</div>
+
+
+<div class="setting">
+
+<span>
+Record Verification Alerts
+</span>
+
+<b class="good">
+ON
+</b>
+
+</div>
+
+
+<div class="setting">
+
+<span>
+Data Synchronization
+</span>
+
+<b>
+Demo Mode
+</b>
+
+</div>
+
+
+<div class="setting">
+
+<span>
+Language
+</span>
+
+<b>
+English
+</b>
+
+</div>
+
+
+<div class="setting">
+
+<span>
+GIS Layer
+</span>
+
+<b class="good">
+Enabled
+</b>
+
+</div>
+
+
+<div class="setting">
+
+<span>
+System Status
+</span>
+
+<b class="good">
+Operational
+</b>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+     ===================================================== -->
+
+
+<div id="farmerModal" class="modal-backdrop" onclick="closeModal(event,'farmerModal')">
+<div class="modal">
+  <div class="modal-header"><h2 id="farmerModalTitle">Farmer Details</h2><button class="close-btn" onclick="closeNamedModal('farmerModal')">✕</button></div>
+  <div id="farmerModalBody"></div>
+</div>
+</div>
+
+<div id="reportModal" class="modal-backdrop" onclick="closeModal(event,'reportModal')">
+<div class="modal">
+  <div class="modal-header"><h2>📑 Generate Report — Add Your Inputs</h2><button class="close-btn" onclick="closeNamedModal('reportModal')">✕</button></div>
+  <div class="form-grid">
+    <label>Report scope
+      <select id="reportScope"><option>District Summary</option><option>Mandal Summary</option><option>Village Summary</option><option>Individual Farmer</option></select>
+    </label>
+    <label>Priority
+      <select id="reportPriority"><option>All</option><option>High</option><option>Medium</option><option>Low</option></select>
+    </label>
+    <label>Include disputes?
+      <select id="reportDisputes"><option>Yes</option><option>No</option></select>
+    </label>
+    <label>Include surveyor workload?
+      <select id="reportSurveyors"><option>Yes</option><option>No</option></select>
+    </label>
+    <label>Resolution status
+      <select id="reportStatus"><option>All</option><option>Open</option><option>Under Review</option><option>Pending</option><option>Resolved</option></select>
+    </label>
+    <label>Report format
+      <select id="reportFormat"><option>Dashboard Preview</option><option>Print View</option></select>
+    </label>
+    <label class="full">Additional observations / your own thoughts
+      <textarea id="reportNotes" placeholder="Add observations, recommendations, questions, or special points you want included..."></textarea>
+    </label>
+  </div>
+  <div style="margin-top:16px"><button class="primary" onclick="buildCustomReport()">Create Report</button></div>
+  <div id="reportResult"></div>
+</div>
+</div>
+
+<div id="newDisputeModal" class="modal-backdrop" onclick="closeModal(event,'newDisputeModal')">
+  <div class="modal">
+    <div class="modal-header"><h2>➕ Add Land Dispute</h2><button class="close-btn" onclick="closeNamedModal('newDisputeModal')">✕</button></div>
+    <div class="form-grid">
+      <label>Survey Number<input id="newSurvey" placeholder="e.g. 160/2"></label>
+      <label>Issue<select id="newIssue"><option>Area mismatch</option><option>Ownership mismatch</option><option>Boundary mismatch</option><option>Inheritance claim</option><option>Encroachment review</option></select></label>
+      <label>Priority<select id="newPriority"><option>High</option><option>Medium</option><option>Low</option></select></label>
+      <label>Assigned Surveyor<input id="newSurveyor" placeholder="Surveyor name"></label>
+      <label class="full">Reason / Notes<textarea id="newReason" placeholder="Enter dispute summary and available evidence..."></textarea></label>
+    </div>
+    <div style="margin-top:16px"><button class="primary" onclick="addNewDispute()">Add Case</button></div>
+  </div>
+</div>
+
+<script>
+
+/* =====================================================
+   25 SAMPLE FARMER / LAND RECORDS
+   ===================================================== */
+
+const landData = [
+
+{
+survey:"102/1",
+owner:"Ravi Kumar",
+relation:"S/o Ramesh Kumar",
+parent:"Ramesh Kumar",
+spouse:"—",
+district:"East Godavari",
+mandal:"Kadiyam",
+village:"Kadiyam",
+acres:"2.50",
+use:"Agricultural",
+status:"Verified",
+value:"₹42 lakh",
+tax:"₹3,200",
+taxStatus:"Paid"
+},
+
+{
+survey:"103/2",
+owner:"Priya Sharma",
+relation:"D/o Suresh Sharma",
+parent:"Suresh Sharma",
+spouse:"—",
+district:"East Godavari",
+mandal:"Rajahmundry Urban",
+village:"Danavaipeta",
+acres:"1.80",
+use:"Residential",
+status:"Verified",
+value:"₹68 lakh",
+tax:"₹5,400",
+taxStatus:"Paid"
+},
+
+{
+survey:"104/1",
+owner:"Suresh Rao",
+relation:"S/o Venkata Rao",
+parent:"Venkata Rao",
+spouse:"—",
+district:"West Godavari",
+mandal:"Eluru",
+village:"Sanivarapupeta",
+acres:"3.20",
+use:"Agricultural",
+status:"Mismatch",
+value:"₹55 lakh",
+tax:"₹4,100",
+taxStatus:"Paid"
+},
+
+{
+survey:"105/2",
+owner:"Anita Devi",
+relation:"W/o Mahesh Kumar",
+parent:"Krishna Devi",
+spouse:"Mahesh Kumar",
+district:"Krishna",
+mandal:"Gudivada",
+village:"Nandivada",
+acres:"1.20",
+use:"Residential",
+status:"Verified",
+value:"₹48 lakh",
+tax:"₹3,800",
+taxStatus:"Paid"
+},
+
+{
+survey:"108/3",
+owner:"Mohan Reddy",
+relation:"S/o Venkata Reddy",
+parent:"Venkata Reddy",
+spouse:"Anita Reddy",
+district:"Guntur",
+mandal:"Tenali",
+village:"Nandivelugu",
+acres:"2.10",
+use:"Commercial",
+status:"Tax Pending",
+value:"₹76 lakh",
+tax:"₹18,400",
+taxStatus:"Pending"
+},
+
+{
+survey:"111/2",
+owner:"Lakshmi Devi",
+relation:"D/o Subba Rao",
+parent:"Subba Rao",
+spouse:"—",
+district:"Prakasam",
+mandal:"Ongole",
+village:"Koppolu",
+acres:"4.00",
+use:"Agricultural",
+status:"Mismatch",
+value:"₹72 lakh",
+tax:"₹6,200",
+taxStatus:"Paid"
+},
+
+{
+survey:"114/1",
+owner:"Arjun Rao",
+relation:"S/o Krishna Rao",
+parent:"Krishna Rao",
+spouse:"Priya Rao",
+district:"Visakhapatnam",
+mandal:"Anandapuram",
+village:"Gambheeram",
+acres:"1.60",
+use:"Residential",
+status:"Verified",
+value:"₹82 lakh",
+tax:"₹7,500",
+taxStatus:"Paid"
+},
+
+{
+survey:"116/4",
+owner:"Kavya Reddy",
+relation:"D/o Srinivas Reddy",
+parent:"Srinivas Reddy",
+spouse:"—",
+district:"East Godavari",
+mandal:"Rangampeta",
+village:"Elakolanu",
+acres:"2.70",
+use:"Agricultural",
+status:"Verified",
+value:"₹51 lakh",
+tax:"₹4,300",
+taxStatus:"Paid"
+},
+
+{
+survey:"118/2",
+owner:"Venkat Rao",
+relation:"S/o Appa Rao",
+parent:"Appa Rao",
+spouse:"Sujatha Rao",
+district:"East Godavari",
+mandal:"Anaparthi",
+village:"Anaparthi",
+acres:"3.40",
+use:"Agricultural",
+status:"Verified",
+value:"₹63 lakh",
+tax:"₹5,100",
+taxStatus:"Paid"
+},
+
+{
+survey:"120/1",
+owner:"Meena Kumari",
+relation:"W/o Prasad Kumar",
+parent:"Kamala Devi",
+spouse:"Prasad Kumar",
+district:"East Godavari",
+mandal:"Kovvur",
+village:"Kovvur",
+acres:"1.50",
+use:"Residential",
+status:"Verified",
+value:"₹59 lakh",
+tax:"₹4,900",
+taxStatus:"Paid"
+},
+
+{
+survey:"122/3",
+owner:"Ramesh Babu",
+relation:"S/o Subba Rao",
+parent:"Subba Rao",
+spouse:"Geetha Babu",
+district:"East Godavari",
+mandal:"Gokavaram",
+village:"Gokavaram",
+acres:"5.00",
+use:"Agricultural",
+status:"Verified",
+value:"₹88 lakh",
+tax:"₹7,200",
+taxStatus:"Paid"
+},
+
+{
+survey:"124/2",
+owner:"Sowmya Rao",
+relation:"D/o Ramana Rao",
+parent:"Ramana Rao",
+spouse:"—",
+district:"East Godavari",
+mandal:"Rajanagaram",
+village:"Rajanagaram",
+acres:"2.00",
+use:"Residential",
+status:"Verified",
+value:"₹71 lakh",
+tax:"₹6,100",
+taxStatus:"Paid"
+},
+
+{
+survey:"126/5",
+owner:"Harish Kumar",
+relation:"S/o Krishna Kumar",
+parent:"Krishna Kumar",
+spouse:"Deepa Kumar",
+district:"East Godavari",
+mandal:"Seethanagaram",
+village:"Seethanagaram",
+acres:"2.80",
+use:"Agricultural",
+status:"Mismatch",
+value:"₹46 lakh",
+tax:"₹3,900",
+taxStatus:"Paid"
+},
+
+{
+survey:"128/1",
+owner:"Deepa Rani",
+relation:"W/o Srinivas Rao",
+parent:"Padma Rani",
+spouse:"Srinivas Rao",
+district:"East Godavari",
+mandal:"Korukonda",
+village:"Korukonda",
+acres:"1.40",
+use:"Residential",
+status:"Verified",
+value:"₹54 lakh",
+tax:"₹4,500",
+taxStatus:"Paid"
+},
+
+{
+survey:"130/2",
+owner:"Naveen Chandra",
+relation:"S/o Chandrasekhar",
+parent:"Chandrasekhar",
+spouse:"—",
+district:"East Godavari",
+mandal:"Biccavole",
+village:"Biccavolu",
+acres:"3.10",
+use:"Agricultural",
+status:"Verified",
+value:"₹57 lakh",
+tax:"₹4,700",
+taxStatus:"Paid"
+},
+
+{
+survey:"132/1",
+owner:"Bhavani Lakshmi",
+relation:"D/o Raghava Rao",
+parent:"Raghava Rao",
+spouse:"—",
+district:"Krishna",
+mandal:"Vijayawada Rural",
+village:"Enikepadu",
+acres:"2.25",
+use:"Residential",
+status:"Verified",
+value:"₹74 lakh",
+tax:"₹6,800",
+taxStatus:"Paid"
+},
+
+{
+survey:"135/4",
+owner:"Kiran Teja",
+relation:"S/o Nageswara Rao",
+parent:"Nageswara Rao",
+spouse:"Harini Teja",
+district:"Guntur",
+mandal:"Mangalagiri",
+village:"Nowlur",
+acres:"1.75",
+use:"Commercial",
+status:"Verified",
+value:"₹91 lakh",
+tax:"₹12,600",
+taxStatus:"Paid"
+},
+
+{
+survey:"138/2",
+owner:"Swathi Priya",
+relation:"W/o Ravi Teja",
+parent:"Padmavathi Devi",
+spouse:"Ravi Teja",
+district:"West Godavari",
+mandal:"Bhimavaram",
+village:"Undi",
+acres:"1.35",
+use:"Residential",
+status:"Tax Pending",
+value:"₹49 lakh",
+tax:"₹5,700",
+taxStatus:"Pending"
+},
+
+{
+survey:"141/1",
+owner:"Aditya Varma",
+relation:"S/o Siva Prasad",
+parent:"Siva Prasad",
+spouse:"Nandini Varma",
+district:"Visakhapatnam",
+mandal:"Bheemunipatnam",
+village:"Thagarapuvalasa",
+acres:"3.60",
+use:"Agricultural",
+status:"Verified",
+value:"₹79 lakh",
+tax:"₹6,900",
+taxStatus:"Paid"
+},
+
+{
+survey:"144/3",
+owner:"Anjali Rao",
+relation:"D/o Madhava Rao",
+parent:"Madhava Rao",
+spouse:"—",
+district:"Prakasam",
+mandal:"Kandukur",
+village:"Kandukur",
+acres:"2.15",
+use:"Agricultural",
+status:"Verified",
+value:"₹43 lakh",
+tax:"₹3,600",
+taxStatus:"Paid"
+},
+
+{
+survey:"147/2",
+owner:"Sai Charan",
+relation:"S/o Rama Krishna",
+parent:"Rama Krishna",
+spouse:"Keerthi Charan",
+district:"Guntur",
+mandal:"Ponnur",
+village:"Ponnur",
+acres:"4.25",
+use:"Agricultural",
+status:"Mismatch",
+value:"₹67 lakh",
+tax:"₹5,900",
+taxStatus:"Paid"
+},
+
+{
+survey:"150/1",
+owner:"Divya Sri",
+relation:"W/o Vamsi Krishna",
+parent:"Padmavathi Devi",
+spouse:"Vamsi Krishna",
+district:"Krishna",
+mandal:"Machilipatnam",
+village:"Pedapatnam",
+acres:"1.10",
+use:"Residential",
+status:"Verified",
+value:"₹52 lakh",
+tax:"₹4,200",
+taxStatus:"Paid"
+},
+
+{
+survey:"153/4",
+owner:"Manoj Kumar",
+relation:"S/o Surya Narayana",
+parent:"Surya Narayana",
+spouse:"Latha Kumar",
+district:"East Godavari",
+mandal:"Samalkota",
+village:"Unduru",
+acres:"2.95",
+use:"Agricultural",
+status:"Verified",
+value:"₹61 lakh",
+tax:"₹4,800",
+taxStatus:"Paid"
+},
+
+{
+survey:"156/2",
+owner:"Pooja Reddy",
+relation:"D/o Vijaya Reddy",
+parent:"Vijaya Reddy",
+spouse:"—",
+district:"Visakhapatnam",
+mandal:"Anakapalle",
+village:"Sankaram",
+acres:"1.90",
+use:"Residential",
+status:"Verified",
+value:"₹69 lakh",
+tax:"₹6,300",
+taxStatus:"Paid"
+},
+
+{
+survey:"159/1",
+owner:"Rohit Naidu",
+relation:"S/o Janardhan Naidu",
+parent:"Janardhan Naidu",
+spouse:"Asha Naidu",
+district:"West Godavari",
+mandal:"Tadepalligudem",
+village:"Prathipadu",
+acres:"3.80",
+use:"Commercial",
+status:"Tax Pending",
+value:"₹84 lakh",
+tax:"₹14,200",
+taxStatus:"Pending"
+}
+
+];
+
+
+/* =====================================================
+   EXPANDED PROTOTYPE DATASET
+   200+ additional unique farmer records are generated
+   deterministically with distinct names, villages and
+   survey numbers for prototype demonstration.
+   ===================================================== */
+const extraFirstNames = [
+  "Akhil","Bharath","Chaitanya","Dhanush","Eshwar","Farooq","Gautham","Hemanth","Ishaan","Jeevan",
+  "Karthik","Lokesh","Madhav","Nikhil","Omkar","Pranav","Qasim","Raghu","Tarun","Uday",
+  "Varun","Yashwanth","Zubair","Abhinav","Bhaskar","Charan","Devesh","Ganesh","Harsha","Imran",
+  "Jagan","Kishore","Manikanta","Naveen","Pavan","Rahul","Sandeep","Tejas","Vamsi","Vijay",
+  "Adarsh","Bala","Chetan","Dileep","Eswar","Girish","Hareesh","Jitendra","Krishna","Mohan",
+  "Naresh","Prajwal","Ritesh","Srinath","Surya","Vishal","Yogesh","Anirudh","Balaji","Chandra"
+];
+const extraLastNames = [
+  "Prasad","Rao","Reddy","Naidu","Varma","Babu","Chowdary","Kumar","Sharma","Patnaik",
+  "Setty","Murthy","Raju","Das","Yadav","Pillai","Nayak","Srinivas","Teja","Mishra"
+];
+const extraLocations = [
+ ["East Godavari","Alamuru","Chintaluru"],["East Godavari","Mandapeta","Ainavilli"],
+ ["Krishna","Bantumilli","Pedana"],["Krishna","Kankipadu","Punadipadu"],
+ ["Guntur","Tadikonda","Ponnekallu"],["Guntur","Pedakakani","Namburu"],
+ ["Prakasam","Chirala","Vetapalem"],["Prakasam","Markapur","Tarlupadu"],
+ ["West Godavari","Nidadavole","Darsiparru"],["West Godavari","Tanuku","Velpuru"],
+ ["Visakhapatnam","Anandapuram","Pendurthi"],["Visakhapatnam","Padmanabham","Boddapalli"],
+ ["Nellore","Kovur","Inamadugu"],["Nellore","Atmakur","Marripadu"],
+ ["Kurnool","Nandikotkur","Midthur"],["Kurnool","Adoni","Holagunda"],
+ ["Kadapa","Proddatur","Dorasanipalle"],["Kadapa","Rajampet","Kuchivaripalli"],
+ ["Anantapur","Guntakal","Kasapuram"],["Anantapur","Rayadurg","D.Hirehal"],
+ ["Chittoor","Puttur","Vepagunta"],["Chittoor","Madanapalle","Kurabalakota"]
+];
+const usedOwners = new Set(landData.map(r => r.owner));
+const extraRecords = [];
+let extraIndex = 0;
+for (let i=0; i<225; i++) {
+  let owner = "";
+  let guard = 0;
+  while ((!owner || usedOwners.has(owner)) && guard++ < 100) {
+    owner = extraFirstNames[(i + guard) % extraFirstNames.length] + " " +
+            extraLastNames[(i * 3 + guard) % extraLastNames.length];
+  }
+  usedOwners.add(owner);
+  const loc = extraLocations[i % extraLocations.length];
+  const statusCycle = ["Verified","Verified","Verified","Pending Review","Mismatch","Verified","Tax Pending"];
+  const status = statusCycle[i % statusCycle.length];
+  const survey = `${170 + Math.floor(i/10)}/${(i%9)+1}`;
+  const acres = (1.10 + ((i*37)%340)/100).toFixed(2);
+  const value = `₹${35 + ((i*17)%70)} lakh`;
+  const tax = `₹${2200 + ((i*913)%14500).toLocaleString("en-IN")}`;
+  extraRecords.push({
+    survey, owner, relation:`S/o ${extraFirstNames[(i+7)%extraFirstNames.length]} ${extraLastNames[(i+11)%extraLastNames.length]}`,
+    parent:`${extraFirstNames[(i+7)%extraFirstNames.length]} ${extraLastNames[(i+11)%extraLastNames.length]}`,
+    spouse:i%3===0 ? `Smt. ${extraFirstNames[(i+13)%extraFirstNames.length]} ${extraLastNames[(i+5)%extraLastNames.length]}` : "—",
+    district:loc[0], mandal:loc[1], village:loc[2], acres,
+    use:i%5===0 ? "Residential" : i%7===0 ? "Commercial" : "Agricultural",
+    status, value, tax, taxStatus: status==="Tax Pending" ? "Pending" : "Paid"
+  });
+}
+landData.push(...extraRecords);
+
+
+/* Document type for prototype land records */
+const documentTypes = [
+  "Registered Sale Deed",
+  "Pattadar Passbook",
+  "ROR / 1-B Record",
+  "Mutation Record",
+  "Gift Deed",
+  "Partition Deed",
+  "Encumbrance Certificate"
+];
+landData.forEach((record, index) => {
+  if (!record.documentType) {
+    record.documentType = documentTypes[index % documentTypes.length];
+  }
+});
+
+const disputeCases = [
+ {survey:"104/1", issue:"Area mismatch", priority:"High", status:"Under Review", days:"18–25", reason:"Recorded extent differs from recent field evidence.", evidence:"Previous record + field measurement", surveyor:"M. Raghavendra"},
+ {survey:"111/2", issue:"Ownership mismatch", priority:"Medium", status:"Pending", days:"22–30", reason:"Ownership chain needs document verification.", evidence:"Title document + mutation history", surveyor:"P. Srilatha"},
+ {survey:"126/5", issue:"Boundary mismatch", priority:"Medium", status:"Pending", days:"15–22", reason:"Boundary markers require field validation.", evidence:"Village map + field sketch", surveyor:"K. Dinesh"},
+ {survey:"147/2", issue:"Area verification", priority:"High", status:"Under Review", days:"20–30", reason:"Survey area requires GIS and field comparison.", evidence:"Cadastral sketch + GIS layer", surveyor:"A. Harinath"},
+ {survey:"108/3", issue:"Tax & possession review", priority:"Medium", status:"Open", days:"10–18", reason:"Tax status and possession documents require verification.", evidence:"Tax receipt + possession certificate", surveyor:"S. Praveen"},
+ {survey:"118/2", issue:"Inheritance claim", priority:"High", status:"Open", days:"25–40", reason:"Multiple family claims require legal document review.", evidence:"Legal heir certificate + mutation records", surveyor:"N. Kavitha"},
+ {survey:"135/4", issue:"Access boundary dispute", priority:"Low", status:"Open", days:"12–20", reason:"Neighbouring parcels show an access-path overlap.", evidence:"Village map + neighbour statements", surveyor:"R. Suresh"},
+ {survey:"138/2", issue:"Tax arrears verification", priority:"Low", status:"Pending", days:"7–14", reason:"Pending tax history must be reconciled before record clearance.", evidence:"Tax ledger + payment receipts", surveyor:"V. Anitha"}
+];
+const disputedSurveySet = new Set(disputeCases.map(d=>d.survey));
+
+
+/* =====================================================
+   PAGE TITLES
+   ===================================================== */
+
+const pageTitles = {
+
+    dashboard:"Government Dashboard",
+    farmers:"Farmers",
+    records:"Land Records",
+    gis:"GIS Maps",
+    disputes:"Land Disputes",
+    analysis:"Analysis",
+    reports:"Reports",
+    search:"Land Search",
+    settings:"Settings",
+    workflow:"Workflow Dashboard"
+
+};
+
+
+/* =====================================================
+   PAGE NAVIGATION
+   ===================================================== */
+
+function showPage(pageId, button) {
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page => {
+
+            page.classList.remove("active");
+
+        });
+
+
+    document
+        .getElementById(pageId)
+        .classList.add("active");
+
+
+    document
+        .querySelectorAll(".nav-btn")
+        .forEach(btn => {
+
+            btn.classList.remove("active");
+
+        });
+
+
+    button.classList.add("active");
+
+
+    document
+        .getElementById("pageTitle")
+        .innerText = pageTitles[pageId];
+
+}
+
+
+/* =====================================================
+   STATUS BADGE
+   ===================================================== */
+
+function createBadge(status) {
+
+    if(status === "Verified") {
+
+        return `
+        <span class="badge badge-green">
+            Verified
+        </span>
+        `;
+
+    }
+
+
+    if(status === "Mismatch") {
+
+        return `
+        <span class="badge badge-red">
+            Mismatch
+        </span>
+        `;
+
+    }
+
+
+    return `
+    <span class="badge badge-orange">
+        ${status}
+    </span>
+    `;
+
+}
+
+
+/* =====================================================
+   FARMERS TABLE
+   ===================================================== */
+
+function loadFarmers() {
+
+    const table =
+        document.getElementById("farmersTable");
+
+
+    table.innerHTML = "";
+
+
+    landData.forEach(record => {
+
+        table.innerHTML += `
+
+        <tr>
+
+            <td>
+                ${record.owner}
+            </td>
+
+            <td>
+                ${record.relation}
+            </td>
+
+            <td>
+                ${record.district}
+            </td>
+
+            <td>
+                ${record.mandal}
+            </td>
+
+            <td>
+                ${record.village}
+            </td>
+
+            <td>
+                ${record.acres}
+            </td>
+
+        </tr>
+
+        `;
+
+    });
+
+}
+
+
+/* =====================================================
+   LAND RECORDS
+   ===================================================== */
+
+function loadRecords() {
+
+    const table =
+        document.getElementById("recordsTable");
+
+
+    table.innerHTML = "";
+
+
+    landData.forEach(record => {
+
+        table.innerHTML += `
+
+        <tr>
+
+            <td>${record.survey}</td>
+
+            <td>${record.documentType || "Land Ownership Record"}</td>
+
+            <td>${record.owner}</td>
+
+            <td>${record.relation}</td>
+
+            <td>${record.parent}</td>
+
+            <td>${record.spouse}</td>
+
+            <td>${record.district}</td>
+
+            <td>${record.mandal}</td>
+
+            <td>${record.village}</td>
+
+            <td>${record.acres}</td>
+
+            <td>${record.use}</td>
+
+            <td>
+                ${createBadge(record.status)}
+            </td>
+
+            <td>${record.value}</td>
+
+            <td>${record.tax}</td>
+            <td><button class="detail-btn" onclick="showFarmerDetails('${record.survey}')">View Full Details</button></td>
+
+        </tr>
+
+        `;
+
+    });
+
+}
+
+
+/* =====================================================
+   LOCATION STRUCTURE
+   ===================================================== */
+
+const locations = {};
+
+
+landData.forEach(record => {
+
+    if(!locations[record.district]) {
+
+        locations[record.district] = {};
+
+    }
+
+
+    if(!locations[record.district][record.mandal]) {
+
+        locations[record.district][record.mandal] = [];
+
+    }
+
+
+    if(
+        !locations[record.district][record.mandal]
+        .includes(record.village)
+    ) {
+
+        locations[record.district][record.mandal]
+        .push(record.village);
+
+    }
+
+});
+
+
+/* =====================================================
+   DROPDOWN HELPER
+   ===================================================== */
+
+function fillDropdown(id, values, firstOption) {
+
+    const dropdown =
+        document.getElementById(id);
+
+
+    dropdown.innerHTML =
+        `<option value="">
+            ${firstOption}
+        </option>`;
+
+
+    values.forEach(value => {
+
+        dropdown.innerHTML +=
+            `<option value="${value}">
+                ${value}
+            </option>`;
+
+    });
+
+}
+
+
+/* =====================================================
+   INITIALIZE DROPDOWNS
+   ===================================================== */
+
+function initializeDropdowns() {
+
+    const districts =
+        Object.keys(locations);
+
+
+    fillDropdown(
+        "searchDistrict",
+        districts,
+        "District: All"
+    );
+
+
+    fillDropdown(
+        "gisDistrict",
+        districts,
+        "District: All"
+    );
+
+}
+
+
+/* =====================================================
+   SEARCH DISTRICT CHANGE
+   ===================================================== */
+
+document
+.getElementById("searchDistrict")
+.addEventListener("change", function() {
+
+    const district =
+        this.value;
+
+
+    const mandals =
+        district
+        ? Object.keys(locations[district])
+        : [];
+
+
+    fillDropdown(
+        "searchMandal",
+        mandals,
+        "Mandal: All"
+    );
+
+
+    fillDropdown(
+        "searchVillage",
+        [],
+        "Village: All"
+    );
+
+
+    searchLand();
+
+});
+
+
+/* =====================================================
+   SEARCH MANDAL CHANGE
+   ===================================================== */
+
+document
+.getElementById("searchMandal")
+.addEventListener("change", function() {
+
+    const district =
+        document.getElementById(
+            "searchDistrict"
+        ).value;
+
+
+    const mandal =
+        this.value;
+
+
+    const villages =
+        district && mandal
+        ? locations[district][mandal]
+        : [];
+
+
+    fillDropdown(
+        "searchVillage",
+        villages,
+        "Village: All"
+    );
+
+
+    searchLand();
+
+});
+
+
+/* =====================================================
+   SEARCH VILLAGE CHANGE
+   ===================================================== */
+
+document
+.getElementById("searchVillage")
+.addEventListener(
+    "change",
+    searchLand
+);
+
+
+/* =====================================================
+   LAND SEARCH
+   ===================================================== */
+
+function searchLand() {
+
+    const text =
+        document
+        .getElementById("searchText")
+        .value
+        .toLowerCase();
+
+
+    const district =
+        document
+        .getElementById("searchDistrict")
+        .value;
+
+
+    const mandal =
+        document
+        .getElementById("searchMandal")
+        .value;
+
+
+    const village =
+        document
+        .getElementById("searchVillage")
+        .value;
+
+
+    const results =
+        landData.filter(record => {
+
+            const searchable = (
+
+                record.survey + " " +
+                record.owner + " " +
+                record.relation + " " +
+                record.parent + " " +
+                record.spouse + " " +
+                record.district + " " +
+                record.mandal + " " +
+                record.village
+
+            ).toLowerCase();
+
+
+            return (
+
+                (!text ||
+                 searchable.includes(text))
+
+                &&
+
+                (!district ||
+                 record.district === district)
+
+                &&
+
+                (!mandal ||
+                 record.mandal === mandal)
+
+                &&
+
+                (!village ||
+                 record.village === village)
+
+            );
+
+        });
+
+
+    const table =
+        document.getElementById(
+            "searchTable"
+        );
+
+
+    table.innerHTML = "";
+
+
+    if(results.length === 0) {
+
+        table.innerHTML = `
+
+        <tr>
+
+            <td colspan="10">
+
+                No records found.
+
+            </td>
+
+        </tr>
+
+        `;
+
+        return;
+
+    }
+
+
+    results.forEach(record => {
+
+        table.innerHTML += `
+
+        <tr>
+
+            <td>
+                ${record.survey}
+            </td>
+
+            <td>
+                ${record.owner}
+            </td>
+
+            <td>
+                ${record.relation}
+            </td>
+
+            <td>
+                ${record.district}
+            </td>
+
+            <td>
+                ${record.mandal}
+            </td>
+
+            <td>
+                ${record.village}
+            </td>
+
+            <td>
+                ${record.acres}
+            </td>
+
+            <td>
+                ${record.value}
+            </td>
+
+            <td>
+                ${record.tax}
+            </td>
+
+            <td>
+                ${createBadge(
+                    record.taxStatus === "Paid"
+                    ? "Verified"
+                    : "Tax Pending"
+                )}
+            </td>
+
+        </tr>
+
+        `;
+
+    });
+
+}
+
+
+/* =====================================================
+   GIS DISTRICT CHANGE
+   ===================================================== */
+
+document
+.getElementById("gisDistrict")
+.addEventListener("change", function() {
+
+    const district =
+        this.value;
+
+
+    const mandals =
+        district
+        ? Object.keys(locations[district])
+        : [];
+
+
+    fillDropdown(
+        "gisMandal",
+        mandals,
+        "Mandal: All"
+    );
+
+
+    fillDropdown(
+        "gisVillage",
+        [],
+        "Village: All"
+    );
+
+
+    resetGISParcels();
+
+});
+
+
+/* =====================================================
+   GIS MANDAL CHANGE
+   ===================================================== */
+
+document
+.getElementById("gisMandal")
+.addEventListener("change", function() {
+
+    const district =
+        document
+        .getElementById("gisDistrict")
+        .value;
+
+
+    const mandal =
+        this.value;
+
+
+    const villages =
+        district && mandal
+        ? locations[district][mandal]
+        : [];
+
+
+    fillDropdown(
+        "gisVillage",
+        villages,
+        "Village: All"
+    );
+
+
+    resetGISParcels();
+
+});
+
+
+/* =====================================================
+   GIS VILLAGE CHANGE
+   ===================================================== */
+
+document
+.getElementById("gisVillage")
+.addEventListener(
+    "change",
+    resetGISParcels
+);
+
+
+/* =====================================================
+   RESET GIS
+   ===================================================== */
+
+function resetGISParcels() {
+
+    const plots =
+        document.querySelectorAll(".plot");
+
+
+    plots.forEach(plot => {
+
+        plot.style.opacity = "1";
+
+        plot.style.transform =
+            "scale(1)";
+
+        plot.style.boxShadow =
+            "none";
+
+    });
+
+}
+
+
+/* =====================================================
+   UPDATE GIS MAP
+   ===================================================== */
+
+function updateMap() {
+
+    const district =
+        document
+        .getElementById("gisDistrict")
+        .value;
+
+
+    const mandal =
+        document
+        .getElementById("gisMandal")
+        .value;
+
+
+    const village =
+        document
+        .getElementById("gisVillage")
+        .value;
+
+
+    const plots =
+        document.querySelectorAll(".plot");
+
+
+    /* Reset everything */
+
+    plots.forEach(plot => {
+
+        plot.style.opacity = "1";
+
+        plot.style.transform =
+            "scale(1)";
+
+        plot.style.boxShadow =
+            "none";
+
+    });
+
+
+    /* No selection */
+
+    if(!district) {
+
+        document
+        .getElementById("mapLabel")
+        .innerHTML = `
+
+        🛰 <b>GIS Parcel View</b>
+
+        <br>
+
+        <small>
+            Showing all sample farmer parcels
+        </small>
+
+        `;
+
+        return;
+
+    }
+
+
+    /* Get matching records */
+
+    let matchingRecords =
+        landData.filter(record => {
+
+            return (
+                record.district === district
+                &&
+                (!mandal ||
+                 record.mandal === mandal)
+                &&
+                (!village ||
+                 record.village === village)
+            );
+
+        });
+
+
+    const surveys =
+        matchingRecords.map(
+            record => record.survey
+        );
+
+
+    /* Highlight matching parcels */
+
+    plots.forEach(plot => {
+
+        const survey =
+            plot.dataset.survey;
+
+
+        if(surveys.includes(survey)) {
+
+            plot.style.opacity = "1";
+
+            plot.style.transform =
+                "scale(1.08)";
+
+            plot.style.boxShadow =
+                "0 0 0 4px rgba(255,255,255,0.85)";
+
+            plot.style.zIndex = "15";
+
+        }
+
+        else {
+
+            plot.style.opacity = "0.20";
+
+            plot.style.transform =
+                "scale(1)";
+
+            plot.style.boxShadow =
+                "none";
+
+            plot.style.zIndex = "3";
+
+        }
+
+    });
+
+
+    /* Update label */
+
+    document
+    .getElementById("mapLabel")
+    .innerHTML = `
+
+    🛰 <b>GIS Parcel View</b>
+
+    <br>
+
+    <small>
+
+        ${district}
+
+        ${mandal
+            ? " → " + mandal
+            : ""}
+
+        ${village
+            ? " → " + village
+            : ""}
+
+        <br>
+
+        <b>
+            ${matchingRecords.length}
+        </b>
+        matching farmer parcel(s)
+
+    </small>
+
+    `;
+
+}
+
+
+/* =====================================================
+   PARCEL CLICK
+   ===================================================== */
+
+document
+.querySelectorAll(".plot")
+.forEach(plot => {
+
+    plot.addEventListener(
+        "click",
+        function() {
+
+            const survey =
+                this.dataset.survey;
+
+
+            const record =
+                landData.find(
+                    item =>
+                    item.survey === survey
+                );
+
+
+            if(!record) return;
+
+
+            alert(
+
+                "LAND PARCEL DETAILS\n\n" +
+
+                "Survey No: " +
+                record.survey +
+
+                "\nFarmer: " +
+                record.owner +
+
+                "\nRelation: " +
+                record.relation +
+
+                "\nParent: " +
+                record.parent +
+
+                "\nSpouse: " +
+                record.spouse +
+
+                "\nDistrict: " +
+                record.district +
+
+                "\nMandal: " +
+                record.mandal +
+
+                "\nVillage: " +
+                record.village +
+
+                "\nArea: " +
+                record.acres +
+                " acres" +
+
+                "\nLand Use: " +
+                record.use +
+
+                "\nMarket Value: " +
+                record.value +
+
+                "\nTax: " +
+                record.tax +
+
+                "\nStatus: " +
+                record.status
+
+            );
+
+        }
+    );
+
+});
+
+
+/* =====================================================
+   REPORT BUTTON
+   ===================================================== */
+
+function generateReport(type) {
+
+    alert(
+
+        type +
+        " Report generated successfully!\n\n" +
+
+        "Prototype demonstration only.\n" +
+
+        "The report uses simulated sample data."
+
+    );
+
+}
+
+
+
+/* =====================================================
+   DISPUTE DETAILS + FULL FARMER VIEW
+   ===================================================== */
+
+function filterDisputes(filter){
+  const rows=[...document.querySelectorAll('#disputesTable tr')];
+  rows.forEach(row=>{
+    const text=row.innerText || '';
+    const show=filter==='All' || text.includes(filter);
+    row.style.display=show?'':'none';
+  });
+}
+
+function renderDisputes(){
+  const table=document.getElementById("disputesTable");
+  if(!table) return;
+  table.innerHTML="";
+  disputeCases.forEach(d=>{
+    const r=landData.find(x=>x.survey===d.survey) || {
+      survey:d.survey,owner:"Sample Farmer",relation:"—",district:"—",mandal:"—",village:"—",acres:"—"
+    };
+    table.innerHTML += `
+      <tr class="dispute-row" onclick="showDisputeDetails('${d.survey}')">
+        <td>${r.survey}</td>
+        <td><b>${r.owner}</b></td>
+        <td>${r.relation}</td>
+        <td>${r.district}</td>
+        <td>${r.mandal}</td>
+        <td>${r.village}</td>
+        <td>${d.issue}</td>
+        <td class="${d.priority==='High'?'bad':'warn'}">${d.priority}</td>
+        <td>${createBadge(d.status)}</td>
+        <td><b>${d.days}</b> days</td>
+        <td><button class="detail-btn" onclick="event.stopPropagation();showDisputeDetails('${d.survey}')">Full Details</button></td>
+      </tr>`;
+  });
+}
+function showFarmerDetails(survey){
+  const r=landData.find(x=>x.survey===survey);
+  if(!r) return;
+  const d=disputeCases.find(x=>x.survey===survey);
+  document.getElementById("farmerModalTitle").innerText=`Land & Dispute Details — ${r.owner}`;
+  document.getElementById("farmerModalBody").innerHTML=`
+    <div class="grid2">
+      <div class="card"><b>Farmer / Landholder</b><div class="metric" style="font-size:20px">${r.owner}</div><div>${r.relation}</div></div>
+      <div class="card"><b>Survey Number</b><div class="metric" style="font-size:20px">${r.survey}</div><div>${r.acres} acres</div></div>
+    </div>
+
+    <div class="dispute-detail-grid">
+      <div class="dispute-detail-card"><b>Document Type</b><span>${r.documentType || "Land Ownership Record"}</span></div>
+      <div class="dispute-detail-card"><b>S/o / D/o / W/o</b><span>${r.relation}</span></div>
+      <div class="dispute-detail-card"><b>Parent</b><span>${r.parent}</span></div>
+      <div class="dispute-detail-card"><b>Spouse</b><span>${r.spouse}</span></div>
+      <div class="dispute-detail-card"><b>District</b><span>${r.district}</span></div>
+      <div class="dispute-detail-card"><b>Mandal</b><span>${r.mandal}</span></div>
+      <div class="dispute-detail-card"><b>Village</b><span>${r.village}</span></div>
+      <div class="dispute-detail-card"><b>Land Area</b><span>${r.acres} acres</span></div>
+      <div class="dispute-detail-card"><b>Land Use</b><span>${r.use}</span></div>
+      <div class="dispute-detail-card"><b>Record Status</b><span>${createBadge(r.status)}</span></div>
+      <div class="dispute-detail-card"><b>Market Value</b><span>${r.value}</span></div>
+      <div class="dispute-detail-card"><b>Property Tax</b><span>${r.tax} (${r.taxStatus})</span></div>
+    </div>
+
+    ${d ? `
+    <div class="panel" style="margin-top:18px;border-left:4px solid #b42318;">
+      <h3 style="margin-top:0;">⚠️ Dispute Information</h3>
+      <div class="dispute-detail-grid">
+        <div class="dispute-detail-card"><b>Dispute Issue</b><span>${d.issue}</span></div>
+        <div class="dispute-detail-card"><b>Priority</b><span>${d.priority}</span></div>
+        <div class="dispute-detail-card"><b>Current Status</b><span>${createBadge(d.status)}</span></div>
+        <div class="dispute-detail-card"><b>Estimated Resolution</b><span>${d.days} days</span></div>
+        <div class="dispute-detail-card"><b>Dispute Reason</b><span>${d.reason}</span></div>
+        <div class="dispute-detail-card"><b>Evidence Available</b><span>${d.evidence}</span></div>
+        <div class="dispute-detail-card"><b>Assigned Surveyor</b><span>${d.surveyor}</span></div>
+        <div class="dispute-detail-card"><b>Next Action</b><span>${d.status==="Resolved" ? "Close case and update record" : "Continue verification and field review"}</span></div>
+      </div>
+    </div>` : `
+    <div class="report-preview">
+      <b>Dispute Status:</b> No active dispute recorded for this land parcel.
+    </div>`}
+  `;
+}
+function showDisputeDetails(survey){
+  showFarmerDetails(survey);
+}
+
+function closeNamedModal(id){ document.getElementById(id).style.display="none"; }
+function closeModal(e,id){ if(e.target.id===id) closeNamedModal(id); }
+
+function openReportForm(type){
+  document.getElementById("reportResult").innerHTML="";
+  document.getElementById("reportModal").style.display="flex";
+}
+
+function buildCustomReport(){
+  const scope=document.getElementById("reportScope").value;
+  const priority=document.getElementById("reportPriority").value;
+  const disputes=document.getElementById("reportDisputes").value;
+  const surveyors=document.getElementById("reportSurveyors").value;
+  const status=document.getElementById("reportStatus").value;
+  const format=document.getElementById("reportFormat").value;
+  const notes=document.getElementById("reportNotes").value.trim() || "No additional observations entered.";
+  const now=new Date().toLocaleString("en-IN");
+  document.getElementById("reportResult").innerHTML=`
+    <div class="report-preview">
+      <h3>Report Preview</h3>
+      <p><b>Generated:</b> ${now}</p>
+      <p><b>Scope:</b> ${scope} &nbsp; <b>Priority:</b> ${priority}</p>
+      <p><b>Disputes:</b> ${disputes} &nbsp; <b>Surveyor workload:</b> ${surveyors}</p>
+      <p><b>Resolution status:</b> ${status} &nbsp; <b>Format:</b> ${format}</p>
+      <p><b>Custom observations:</b><br>${notes.replace(/</g,"&lt;").replace(/>/g,"&gt;")}</p>
+      <button class="primary" onclick="alert('Custom report prepared successfully!\\n\\nThis is a simulated prototype report.')">Finalize Report</button>
+    </div>`;
+}
+
+/* Extend existing report button behavior so every report opens the custom-choice form. */
+const originalGenerateReport = generateReport;
+generateReport = function(type){
+  openReportForm(type);
+};
+
+
+function openNewDispute(){
+  document.getElementById("newDisputeModal").style.display="flex";
+}
+function addNewDispute(){
+  const survey=document.getElementById("newSurvey").value.trim();
+  const issue=document.getElementById("newIssue").value;
+  const priority=document.getElementById("newPriority").value;
+  const surveyor=document.getElementById("newSurveyor").value.trim() || "Unassigned";
+  const reason=document.getElementById("newReason").value.trim() || "New complaint submitted for review.";
+  if(!survey){ alert("Please enter a survey number."); return; }
+  if(disputeCases.some(d=>d.survey===survey)){ alert("A dispute already exists for this survey number."); return; }
+  disputeCases.push({survey,issue,priority,status:"Open",days:"15–30",reason,evidence:"Evidence to be uploaded / verified",surveyor});
+  disputedSurveySet.add(survey);
+  renderDisputes();
+  closeNamedModal("newDisputeModal");
+  document.getElementById("newSurvey").value="";
+  document.getElementById("newReason").value="";
+  alert("Land dispute case added successfully (prototype data).");
+}
+
+/* =====================================================
+   INITIALIZE WEBSITE
+   ===================================================== */
+
+loadFarmers();
+
+renderDisputes();
+
+loadRecords();
+
+initializeDropdowns();
+
+searchLand();
+
+</script>
+
+</body>
+</html>
